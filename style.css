@@ -73,3 +73,10 @@ body.light-theme .mood-text { color: #d11212; }
 
 body.light-theme #cursor { background: black; }
 body.light-theme #cursor-blur { border-color: rgba(0, 0, 0, 0.4); }
+
+.projects{max-width:720px;margin:28px auto;padding:0 16px}
+.projects h2{margin:0 0 12px;font-size:1.3rem}
+.project-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.project-card{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;border-radius:12px;text-decoration:none;color:inherit;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);transition:transform .15s ease}
+.project-card:hover{transform:translateY(-2px)}
+.project-card span{font-weight:700;white-space:nowrap}
