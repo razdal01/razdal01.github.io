@@ -48,9 +48,25 @@ h1 { font-size: 22px; }
 .mood-text { font-family: 'Dancing Script', cursive; font-size: 17px; color: #00a2ff; min-height: 25px; }
 body.light-theme .mood-text { color: #d11212; }
 
-.links { display: flex; justify-content: center; gap: 15px; margin-bottom: 15px; }
+.links { display: flex; justify-content: center; gap: 15px; margin-bottom: 14px; }
 .links a { color: inherit; font-size: 22px; transition: 0.3s; }
 .links a:hover { transform: scale(1.2); text-shadow: 0 0 10px white; }
+
+/* PROJELERİM */
+.projects { margin: 10px 0 14px; text-align: left; }
+.projects h2 { font-size: 10px; opacity: 0.65; margin-bottom: 8px; text-align: center; text-transform: uppercase; letter-spacing: 1px; }
+.project-list { display: flex; flex-direction: column; gap: 7px; }
+.project-card {
+    display: flex; justify-content: space-between; align-items: center; gap: 8px;
+    padding: 9px 11px; border-radius: 10px; text-decoration: none; color: inherit;
+    background: rgba(255, 255, 255, 0.07); border: 1px solid rgba(255, 255, 255, 0.14);
+    transition: transform 0.15s ease, background 0.2s ease;
+}
+.project-card strong { font-family: 'Inter', sans-serif; font-size: 11px; font-weight: 500; line-height: 1.25; }
+.project-card span { font-size: 9px; opacity: 0.8; white-space: nowrap; }
+.project-card:hover { transform: translateY(-1px); background: rgba(255, 255, 255, 0.14); }
+body.light-theme .project-card { background: rgba(0, 0, 0, 0.05); border-color: rgba(0, 0, 0, 0.12); }
+body.light-theme .project-card:hover { background: rgba(0, 0, 0, 0.1); }
 
 .visitor { font-size: 9px; opacity: 0.4; }
 
@@ -73,10 +89,3 @@ body.light-theme .mood-text { color: #d11212; }
 
 body.light-theme #cursor { background: black; }
 body.light-theme #cursor-blur { border-color: rgba(0, 0, 0, 0.4); }
-
-.projects{max-width:720px;margin:28px auto;padding:0 16px}
-.projects h2{margin:0 0 12px;font-size:1.3rem}
-.project-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
-.project-card{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;border-radius:12px;text-decoration:none;color:inherit;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);transition:transform .15s ease}
-.project-card:hover{transform:translateY(-2px)}
-.project-card span{font-weight:700;white-space:nowrap}
