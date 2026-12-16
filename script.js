@@ -30,7 +30,9 @@ document.addEventListener("mousemove", (e) => {
 });
 
 // SES FADE
-let isMuted = false, fadeTimer = null;
+let isMuted = false, fadeTimer = null, currentVolume = MUSIC_VOLUME;
+const volumeSlider = document.getElementById("volume");
+volumeSlider.value = Math.round(MUSIC_VOLUME * 100);
 function fadeAudio(targetVolume) {
     clearInterval(fadeTimer);
     fadeTimer = setInterval(() => {
@@ -46,7 +48,7 @@ if (overlay) {
     overlay.onclick = () => {
         clickSound.play().catch(() => {});
         bgMusic.volume = 0; bgMusic.play().catch(() => {});
-        fadeAudio(MUSIC_VOLUME);
+        fadeAudio(currentVolume);
 
         overlay.classList.add("hidden");
         setTimeout(() => { container.classList.add("active"); }, 200);
@@ -71,12 +73,24 @@ function type() {
 }
 
 // BUTONLAR
+function updateMuteIcon() {
+    muteBtn.innerHTML = isMuted ? '<i class="fas fa-volume-mute"></i>' : '<i class="fas fa-volume-up"></i>';
+}
 muteBtn.onclick = (e) => {
     e.stopPropagation();
     isMuted = !isMuted;
-    fadeAudio(isMuted ? 0 : MUSIC_VOLUME);
-    muteBtn.innerHTML = isMuted ? '<i class="fas fa-volume-mute"></i>' : '<i class="fas fa-volume-up"></i>';
+    if (!isMuted && currentVolume === 0) currentVolume = MUSIC_VOLUME;
+    fadeAudio(isMuted ? 0 : currentVolume);
+    volumeSlider.value = isMuted ? 0 : Math.round(currentVolume * 100);
+    updateMuteIcon();
 };
+volumeSlider.addEventListener("input", () => {
+    currentVolume = volumeSlider.value / 100;
+    clearInterval(fadeTimer);
+    isMuted = currentVolume === 0;
+    bgMusic.volume = currentVolume;
+    updateMuteIcon();
+});
 themeBtn.onclick = (e) => {
     e.stopPropagation();
     document.body.classList.toggle("light-theme");
