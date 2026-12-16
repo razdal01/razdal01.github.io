@@ -3,54 +3,78 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Razdal'ın bio sayfası">
     <title>Razdal</title>
+    <link rel="icon" href="logo.png">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
     <link rel="stylesheet" href="https://fonts.cdnfonts.com/css/minecraftia">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Dancing+Script:wght@600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
 <body class="dark-theme">
+
     <div id="cursor"></div>
     <div id="cursor-blur"></div>
     <div id="night-bg"></div>
+    <canvas id="particles"></canvas>
 
     <div id="overlay">
         <span class="click-text">CLICK TO VIEW</span>
     </div>
 
     <div class="container">
-        <div class="card">
-            <button id="muteBtn"><i class="fas fa-volume-up"></i></button>
-            <button id="themeBtn">☀️</button>
-            
-            <img src="logo.png" class="logo">
+        <div class="card" id="card">
+            <button id="muteBtn" aria-label="Sesi aç/kapat"><i class="fas fa-volume-up"></i></button>
+            <button id="themeBtn" aria-label="Temayı değiştir">☀️</button>
+
+            <img src="logo.png" class="logo" alt="Razdal logosu">
             <h1>Razdal</h1>
             <p class="username">@razdalreal</p>
-            
+
+            <!-- ROZETLER: istediğin gibi değiştir, ekle ya da sil -->
+            <div class="badges">
+                <span class="badge">🎬 İçerik Üreticisi</span>
+                <span class="badge">🎮 Oyuncu</span>
+                <span class="badge">🎧 Müzik Sever</span>
+            </div>
+
+            <!-- HAKKIMDA: kendi cümlelerinle değiştir -->
+            <p class="about">Merhaba, ben Razdal! Videolar yapıyor, oyun oynuyor ve bol bol müzik dinliyorum.</p>
+
+            <!-- DISCORD CANLI DURUM: script.js içindeki DISCORD_ID doldurulunca görünür -->
+            <div class="discord" id="discordBox" hidden>
+                <div class="dc-avatar">
+                    <img id="dcAvatar" src="logo.png" alt="">
+                    <span class="dc-dot" id="dcDot"></span>
+                </div>
+                <div class="dc-info">
+                    <p class="dc-name" id="dcName">Discord</p>
+                    <p class="dc-state" id="dcState">...</p>
+                </div>
+            </div>
+
             <div class="mood-section">
                 <p class="mood-title">Şu sıralar modum:</p>
                 <p class="mood-text" id="typewriter"></p>
             </div>
 
             <div class="links">
-                <a href="https://www.youtube.com/@RealRazdal" target="_blank"><i class="fab fa-youtube"></i></a>
-                <a href="https://instagram.com/razdal01" target="_blank"><i class="fab fa-instagram"></i></a>
-                <a href="https://discord.gg/75PWq8aZfx" target="_blank"><i class="fab fa-discord"></i></a>
+                <a href="https://www.youtube.com/@RealRazdal" target="_blank" rel="noopener" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                <a href="https://instagram.com/razdal01" target="_blank" rel="noopener" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                <a href="https://discord.gg/75PWq8aZfx" target="_blank" rel="noopener" aria-label="Discord"><i class="fab fa-discord"></i></a>
             </div>
 
-            <section class="projects" aria-label="Projelerim">
-                <h2>Projelerim</h2>
-                <div class="project-list">
-                    <a class="project-card" href="https://razdal01.github.io/wander-boundary-world/" target="_blank" rel="noopener noreferrer">
-                        <strong>Türkiye Gezilecek Yerler Haritası</strong>
-                        <span>Projeyi Aç →</span>
-                    </a>
-                    <a class="project-card" href="https://razdal01.github.io/draft" target="_blank" rel="noopener noreferrer">
-                        <strong>Draft Oyunu Projesi</strong>
-                        <span>Projeyi Aç →</span>
-                    </a>
+            <!-- MÜZİK ÇALAR -->
+            <div class="player">
+                <button id="playBtn" aria-label="Oynat / duraklat"><i class="fas fa-play"></i></button>
+                <div class="player-info">
+                    <p class="track" id="trackTitle"></p>
+                    <div class="bar" id="bar" role="progressbar" aria-label="Şarkı ilerlemesi">
+                        <div class="bar-fill" id="barFill"></div>
+                    </div>
+                    <div class="time"><span id="timeNow">0:00</span><span id="timeTotal">0:00</span></div>
                 </div>
-            </section>
+            </div>
 
             <p class="visitor">Visitors: <span id="visitorCount">...</span></p>
         </div>
