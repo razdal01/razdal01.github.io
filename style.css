@@ -105,6 +105,14 @@ body.light-theme .links a:hover { text-shadow: 0 0 10px rgba(0, 0, 0, 0.4); }
 .bar-fill { height: 100%; width: 0; background: var(--accent); border-radius: 3px; }
 .time { display: flex; justify-content: space-between; font-family: 'Inter', sans-serif; font-size: 9px; opacity: 0.5; }
 
+/* SES AYARI */
+.vol { display: flex; align-items: center; gap: 8px; margin-top: 8px; font-size: 10px; opacity: 0.8; }
+#volume { flex: 1; min-width: 0; height: 14px; background: none; -webkit-appearance: none; appearance: none; }
+#volume::-webkit-slider-runnable-track { height: 4px; background: var(--line); border-radius: 2px; }
+#volume::-moz-range-track { height: 4px; background: var(--line); border-radius: 2px; }
+#volume::-webkit-slider-thumb { -webkit-appearance: none; width: 12px; height: 12px; margin-top: -4px; border-radius: 50%; background: var(--accent); border: none; }
+#volume::-moz-range-thumb { width: 12px; height: 12px; border-radius: 50%; background: var(--accent); border: none; }
+
 .visitor { font-size: 9px; opacity: 0.4; }
 
 /* BUTONLAR */
