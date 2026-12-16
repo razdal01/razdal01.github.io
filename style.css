@@ -115,6 +115,24 @@ body.light-theme .links a:hover { text-shadow: 0 0 10px rgba(0, 0, 0, 0.4); }
 
 .visitor { font-size: 9px; opacity: 0.4; }
 
+/* PROJELERİM */
+.projects { margin: 10px 0 14px; text-align: left; }
+.projects h2 { font-size: 10px; opacity: 0.65; margin-bottom: 8px; text-align: center; text-transform: uppercase; letter-spacing: 1px; }
+.project-list { display: flex; flex-direction: column; gap: 7px; }
+.project-card {
+    display: flex; justify-content: space-between; align-items: center; gap: 8px;
+    padding: 9px 11px; border-radius: 10px; text-decoration: none; color: inherit;
+    background: rgba(255, 255, 255, 0.07); border: 1px solid rgba(255, 255, 255, 0.14);
+    transition: transform 0.15s ease, background 0.2s ease;
+}
+.project-card strong { font-family: 'Inter', sans-serif; font-size: 11px; font-weight: 500; line-height: 1.25; }
+.project-card span { font-size: 9px; opacity: 0.8; white-space: nowrap; }
+.project-card:hover { transform: translateY(-1px); background: rgba(255, 255, 255, 0.14); }
+body.light-theme .project-card { background: rgba(0, 0, 0, 0.05); border-color: rgba(0, 0, 0, 0.12); }
+body.light-theme .project-card:hover { background: rgba(0, 0, 0, 0.1); }
+
+.visitor { font-size: 9px; opacity: 0.4; }
+
 /* BUTONLAR */
 #themeBtn, #muteBtn { position: absolute; top: 12px; background: none; border: none; font-size: 18px; color: inherit; opacity: 0.7; }
 #themeBtn { right: 15px; }
