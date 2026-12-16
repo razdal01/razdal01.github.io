@@ -2,15 +2,22 @@
 
 body {
     background: url("Background.png") center/cover no-repeat fixed;
-    height: 100vh; display: flex; justify-content: center; align-items: center;
-    color: white; overflow: hidden;
+    min-height: 100vh; display: flex; justify-content: center; align-items: center;
+    padding: 24px 16px;
+    color: white; overflow-x: hidden;
 }
 
-#night-bg { 
-    position: fixed; inset: 0; background: url("Background2.png") center/cover no-repeat fixed; 
-    z-index: -2; opacity: 0; transition: opacity 1.2s ease; 
+/* Temaya göre ortak renkler */
+body.dark-theme  { --soft: rgba(255, 255, 255, 0.06); --line: rgba(255, 255, 255, 0.14); --accent: #00a2ff; --dot-border: #101010; }
+body.light-theme { --soft: rgba(0, 0, 0, 0.06);       --line: rgba(0, 0, 0, 0.14);       --accent: #d11212; --dot-border: #f2f2f2; }
+
+#night-bg {
+    position: fixed; inset: 0; background: url("Background2.png") center/cover no-repeat fixed;
+    z-index: -2; opacity: 0; transition: opacity 1.2s ease;
 }
 body.dark-theme #night-bg { opacity: 1; }
+
+#particles { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
 
 /* OVERLAY & FLOW */
 #overlay {
@@ -31,42 +38,72 @@ body.dark-theme #night-bg { opacity: 1; }
 
 .card {
     background: rgba(0, 0, 0, 0.6);
-    width: 350px; padding: 25px; border-radius: 15px; text-align: center;
+    width: 360px; max-width: 100%; padding: 25px; border-radius: 15px; text-align: center;
     backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, 0.1);
-    position: relative; transition: all 0.8s ease;
+    position: relative;
+    /* transform burada yok: 3D tilt efekti onu JS ile kare kare ayarlıyor */
+    transition: background 0.8s ease, color 0.8s ease, filter 0.8s ease;
+    will-change: transform;
 }
 
 body.dark-theme .card { filter: grayscale(100%); background: rgba(0, 0, 0, 0.8); }
 body.light-theme .card { filter: grayscale(0%); background: rgba(255, 255, 255, 0.85); color: #111; }
 
-.logo { width: 85px; height: 85px; border-radius: 50%; margin-bottom: 10px; }
+.logo { width: 85px; height: 85px; border-radius: 50%; margin-bottom: 10px; object-fit: cover; }
 h1 { font-size: 22px; }
 .username { font-size: 11px; opacity: 0.6; margin-bottom: 12px; }
 
-.mood-section { margin: 12px 0; padding: 10px; background: rgba(255, 255, 255, 0.05); border-radius: 10px; }
+/* ROZETLER & HAKKIMDA */
+.badges { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-bottom: 12px; }
+.badge {
+    font-family: 'Inter', sans-serif; font-size: 10px; font-weight: 500;
+    padding: 4px 9px; border-radius: 999px;
+    background: var(--soft); border: 1px solid var(--line);
+}
+.about { font-family: 'Inter', sans-serif; font-size: 12px; line-height: 1.5; opacity: 0.8; margin-bottom: 12px; }
+
+/* DISCORD DURUMU */
+.discord {
+    display: flex; align-items: center; gap: 12px;
+    margin: 12px 0; padding: 10px 12px; text-align: left;
+    background: var(--soft); border: 1px solid var(--line); border-radius: 10px;
+}
+.discord[hidden] { display: none; }
+.dc-avatar { position: relative; width: 40px; height: 40px; flex: none; }
+.dc-avatar img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; }
+.dc-dot {
+    position: absolute; right: -2px; bottom: -2px; width: 13px; height: 13px;
+    border-radius: 50%; border: 2px solid var(--dot-border); background: #747f8d;
+}
+.dc-dot.online  { background: #3ba55d; }
+.dc-dot.idle    { background: #faa61a; }
+.dc-dot.dnd     { background: #ed4245; }
+.dc-info { min-width: 0; }
+.dc-name { font-size: 11px; margin-bottom: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.dc-state { font-family: 'Inter', sans-serif; font-size: 10px; opacity: 0.65; line-height: 1.4; }
+
+.mood-section { margin: 12px 0; padding: 10px; background: var(--soft); border-radius: 10px; }
 .mood-title { font-family: 'Inter', sans-serif; font-size: 8px; opacity: 0.5; text-transform: uppercase; }
 .mood-text { font-family: 'Dancing Script', cursive; font-size: 17px; color: #00a2ff; min-height: 25px; }
 body.light-theme .mood-text { color: #d11212; }
 
-.links { display: flex; justify-content: center; gap: 15px; margin-bottom: 14px; }
+.links { display: flex; justify-content: center; gap: 15px; margin-bottom: 15px; }
 .links a { color: inherit; font-size: 22px; transition: 0.3s; }
 .links a:hover { transform: scale(1.2); text-shadow: 0 0 10px white; }
+body.light-theme .links a:hover { text-shadow: 0 0 10px rgba(0, 0, 0, 0.4); }
 
-/* PROJELERİM */
-.projects { margin: 10px 0 14px; text-align: left; }
-.projects h2 { font-size: 10px; opacity: 0.65; margin-bottom: 8px; text-align: center; text-transform: uppercase; letter-spacing: 1px; }
-.project-list { display: flex; flex-direction: column; gap: 7px; }
-.project-card {
-    display: flex; justify-content: space-between; align-items: center; gap: 8px;
-    padding: 9px 11px; border-radius: 10px; text-decoration: none; color: inherit;
-    background: rgba(255, 255, 255, 0.07); border: 1px solid rgba(255, 255, 255, 0.14);
-    transition: transform 0.15s ease, background 0.2s ease;
+/* MÜZİK ÇALAR */
+.player {
+    display: flex; align-items: center; gap: 10px;
+    margin-bottom: 14px; padding: 10px 12px; text-align: left;
+    background: var(--soft); border: 1px solid var(--line); border-radius: 10px;
 }
-.project-card strong { font-family: 'Inter', sans-serif; font-size: 11px; font-weight: 500; line-height: 1.25; }
-.project-card span { font-size: 9px; opacity: 0.8; white-space: nowrap; }
-.project-card:hover { transform: translateY(-1px); background: rgba(255, 255, 255, 0.14); }
-body.light-theme .project-card { background: rgba(0, 0, 0, 0.05); border-color: rgba(0, 0, 0, 0.12); }
-body.light-theme .project-card:hover { background: rgba(0, 0, 0, 0.1); }
+#playBtn { flex: none; width: 24px; background: none; border: none; color: inherit; font-size: 15px; opacity: 0.9; }
+.player-info { flex: 1; min-width: 0; }
+.track { font-family: 'Inter', sans-serif; font-size: 11px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.bar { height: 5px; margin: 8px 0 5px; background: var(--line); border-radius: 3px; overflow: hidden; }
+.bar-fill { height: 100%; width: 0; background: var(--accent); border-radius: 3px; }
+.time { display: flex; justify-content: space-between; font-family: 'Inter', sans-serif; font-size: 9px; opacity: 0.5; }
 
 .visitor { font-size: 9px; opacity: 0.4; }
 
@@ -74,18 +111,32 @@ body.light-theme .project-card:hover { background: rgba(0, 0, 0, 0.1); }
 #themeBtn, #muteBtn { position: absolute; top: 12px; background: none; border: none; font-size: 18px; color: inherit; opacity: 0.7; }
 #themeBtn { right: 15px; }
 #muteBtn { left: 15px; }
+#themeBtn:hover, #muteBtn:hover, #playBtn:hover { opacity: 1; }
+
+/* Klavye ile gezenler için odak çizgisi */
+button:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
 
 /* AKILLI İMLEÇ */
-#cursor { 
-    width: 6px; height: 6px; background: white; border-radius: 50%; 
+#cursor {
+    width: 6px; height: 6px; background: white; border-radius: 50%;
     position: fixed; pointer-events: none; z-index: 10000; transform: translate(-50%, -50%);
     transition: background 0.5s ease;
 }
-#cursor-blur { 
-    width: 30px; height: 30px; border: 1px solid rgba(255, 255, 255, 0.4); 
+#cursor-blur {
+    width: 30px; height: 30px; border: 1px solid rgba(255, 255, 255, 0.4);
     border-radius: 50%; position: fixed; pointer-events: none; z-index: 9999; transform: translate(-50%, -50%);
     transition: transform 0.1s ease-out, border-color 0.5s ease;
 }
 
 body.light-theme #cursor { background: black; }
 body.light-theme #cursor-blur { border-color: rgba(0, 0, 0, 0.4); }
+
+/* Dokunmatik ekranlarda özel imleç yok */
+@media (hover: none) {
+    * { cursor: auto !important; }
+    #cursor, #cursor-blur { display: none; }
+}
+
+@media (max-width: 420px) {
+    .card { padding: 20px 16px; }
+}
